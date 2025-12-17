@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GRUPO JACOBO | Estructura Digital</title>
+    
+    <!-- Fonts: Montserrat & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              jacobo: {
+                blue: '#0a192f', // Darker, deeper navy
+                amber: '#FF4D00', // Changed to "International Orange" (Architectural/Safety) for stronger contrast
+                slate: '#8892b0',
+                canvas: '#020c1b', // Almost black
+                white: '#e6f1ff',
+              }
+            },
+            fontFamily: {
+              sans: ['Manrope', 'sans-serif'],
+              display: ['Montserrat', 'sans-serif'],
+            },
+            backgroundImage: {
+              'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html.lenis { height: auto; }
+      .lenis.lenis-smooth { scroll-behavior: auto; }
+      .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis.lenis-stopped { overflow: hidden; }
+      
+      body {
+        cursor: none;
+        background-color: #020c1b;
+        color: #e6f1ff;
+        overflow-x: hidden;
+      }
+      
+      ::selection {
+        background: #FF4D00;
+        color: #020c1b;
+      }
+
+      .text-stroke {
+        -webkit-text-stroke: 1px rgba(230, 241, 255, 0.2);
+        color: transparent;
+      }
+      
+      .text-stroke-active {
+        -webkit-text-stroke: 1px #FF4D00;
+        color: transparent;
+      }
+
+      /* Liquid Hover Effect Filter */
+      .liquid-img {
+        transition: filter 0.5s ease;
+      }
+      .liquid-img:hover {
+        filter: url('#liquid-distort');
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.10.1",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "lenis": "https://esm.sh/lenis@^1.3.16",
+    "gsap/": "https://esm.sh/gsap@^3.14.2/",
+    "gsap": "https://esm.sh/gsap@^3.14.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- SVG Filters -->
+    <svg style="position: absolute; width: 0; height: 0;">
+      <filter id="liquid-distort">
+        <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="turbulence" />
+        <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
